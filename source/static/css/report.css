@@ -1,0 +1,39 @@
+/* Style strony raportu: wykresy i sortowalne tabele */
+
+.chart-wrapper {
+    position: relative;
+    height: 360px;
+}
+
+@media (min-width: 768px) {
+    .chart-wrapper {
+        height: 420px;
+    }
+}
+
+.sortable th[data-sort] {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.sortable th[data-sort]:hover {
+    color: var(--primary-hover);
+}
+
+.sortable th[data-sort]::after {
+    content: '⇅';
+    opacity: 0.4;
+    margin-left: 0.4rem;
+    font-size: 0.85em;
+}
+
+.sortable th[aria-sort="ascending"]::after {
+    content: '▲';
+    opacity: 1;
+}
+
+.sortable th[aria-sort="descending"]::after {
+    content: '▼';
+    opacity: 1;
+}

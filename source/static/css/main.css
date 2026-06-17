@@ -1,0 +1,348 @@
+/* Style aplikacji "Radar Płac" - motywy jasny/ciemny + komponenty UI */
+
+/* Motyw ciemny (domyślny) */
+:root,
+[data-bs-theme="dark"] {
+    --primary: #f5c842;
+    --primary-hover: #e0b530;
+    --primary-contrast: #2c2416;
+    --accent: #ffe082;
+    --bg-page: #2c2416;
+    --bg-card: #3a3122;
+    --bg-card-header: #443a28;
+    --bg-input: rgba(255,255,255,0.08);
+    --bg-input-focus: rgba(255,255,255,0.12);
+    --text-main: #ffffff;
+    --text-muted: #e8dcc8;
+    --text-placeholder: rgba(255,255,255,0.35);
+    --border: rgba(245,200,66,0.15);
+    --border-soft: rgba(245,200,66,0.08);
+    --hero-gradient: linear-gradient(135deg, #3a3122 0%, #2c2416 50%, #3a2e1a 100%);
+    --footer-gradient: linear-gradient(180deg, var(--bg-card) 0%, #231d12 100%);
+    --feature-icon-bg: rgba(245,200,66,0.12);
+    --primary-shadow: rgba(245,200,66,0.25);
+    --chart-frame: rgba(255,255,255,0.92);
+}
+
+/* Motyw jasny */
+[data-bs-theme="light"] {
+    --primary: #b8860b;          /* ciemniejszy złoty */
+    --primary-hover: #936b08;
+    --primary-contrast: #ffffff;
+    --accent: #8a6508;
+    --bg-page: #f7f3ea;
+    --bg-card: #ffffff;
+    --bg-card-header: #fbf6e9;
+    --bg-input: #ffffff;
+    --bg-input-focus: #ffffff;
+    --text-main: #1f1a10;
+    --text-muted: #5a4f3d;
+    --text-placeholder: rgba(31,26,16,0.4);
+    --border: rgba(184,134,11,0.25);
+    --border-soft: rgba(184,134,11,0.12);
+    --hero-gradient: linear-gradient(135deg, #fbf6e9 0%, #f7f3ea 50%, #f5ecd0 100%);
+    --footer-gradient: linear-gradient(180deg, #ffffff 0%, #f1ead7 100%);
+    --feature-icon-bg: rgba(184,134,11,0.12);
+    --primary-shadow: rgba(184,134,11,0.25);
+    --chart-frame: #ffffff;
+}
+
+/* Layout bazowy */
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+/* Navbar */
+.navbar {
+    background-color: var(--bg-card) !important;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+    color: var(--primary) !important;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.nav-link { color: var(--text-muted) !important; transition: color 0.2s; }
+.nav-link:hover, .nav-link.active { color: var(--primary) !important; }
+.nav-link[aria-current="page"] {
+    color: var(--primary) !important;
+    font-weight: 600;
+}
+
+/* Karty */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.card h4, .card h5 {
+    color: var(--text-main);
+}
+
+.card-header {
+    background-color: var(--bg-card-header);
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Przyciski */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-contrast);
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--primary-contrast);
+}
+
+.btn-outline-light {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-outline-light:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--primary-contrast);
+}
+
+/* Hero */
+.hero {
+    background: var(--hero-gradient);
+    padding: 5rem 0;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--primary), var(--primary-hover), var(--accent));
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-bs-theme="light"] .hero h1 {
+    background: linear-gradient(90deg, #936b08, #b8860b, #d4a017);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Karty statystyk */
+.stat-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.stat-card .stat-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Wykresy */
+.chart-img {
+    width: 100%;
+    border-radius: 8px;
+    background: var(--chart-frame);
+    padding: 0.25rem;
+}
+
+/* Tabele */
+.table { color: var(--text-main); --bs-table-bg: transparent; }
+.table thead th {
+    border-bottom-color: var(--border);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.table td { border-bottom-color: var(--border-soft); color: var(--text-main); }
+
+/* Alerty */
+.alert { border-radius: 8px; }
+
+/* Formularze */
+.form-control {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+}
+.form-control:focus {
+    background-color: var(--bg-input-focus);
+    border-color: var(--primary);
+    color: var(--text-main);
+    box-shadow: 0 0 0 0.2rem var(--primary-shadow);
+}
+.form-control::placeholder {
+    color: var(--text-placeholder);
+}
+
+.form-label { color: var(--text-muted); }
+
+hr { border-color: var(--border) !important; opacity: 0.5; }
+
+/* Pasek siły hasła */
+.password-strength {
+    height: 6px;
+    border-radius: 3px;
+    margin-top: 0.4rem;
+    background: var(--border-soft);
+    overflow: hidden;
+}
+.password-strength__bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.2s, background-color 0.2s;
+}
+.password-strength__label {
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    color: var(--text-muted);
+}
+
+/* Pole hasła z przyciskiem pokaż/ukryj */
+.password-field { position: relative; }
+.password-field .form-control { padding-right: 2.6rem; }
+.password-field .toggle-visibility {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    background: transparent;
+    border: 0;
+    color: var(--text-muted);
+    padding: 0.25rem 0.4rem;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.password-field .toggle-visibility:hover,
+.password-field .toggle-visibility:focus-visible {
+    color: var(--primary);
+    outline: none;
+    background: var(--feature-icon-bg);
+}
+
+/* Ikony cech */
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--feature-icon-bg);
+    color: var(--primary);
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.icon-svg { width: 20px; height: 20px; fill: currentColor; vertical-align: -0.15em; }
+.icon-svg-lg { width: 24px; height: 24px; fill: currentColor; vertical-align: -0.15em; }
+.feature-icon .icon-svg { width: 24px; height: 24px; }
+
+/* Stopka */
+footer {
+    background: var(--footer-gradient);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+footer .footer-brand {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+footer .footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin: 0 0.75rem;
+    transition: color 0.2s;
+}
+
+footer .footer-links a:hover {
+    color: var(--primary);
+}
+
+/* Przełącznik motywu */
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 0.35rem 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+    cursor: pointer;
+    line-height: 1;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible {
+    color: var(--primary);
+    border-color: var(--primary);
+    background: var(--feature-icon-bg);
+    outline: none;
+}
+.theme-toggle .icon-svg { width: 18px; height: 18px; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: inline-block; }
+[data-bs-theme="light"] .theme-toggle .icon-sun { display: inline-block; }
+[data-bs-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+/* Skip-link dla nawigacji klawiaturą */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary);
+    color: var(--primary-contrast);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    border-radius: 0 0 6px 0;
+    z-index: 1100;
+    transition: top 0.15s ease-in-out;
+}
+.skip-link:focus {
+    top: 0;
+    outline: 2px solid var(--primary-contrast);
+    outline-offset: 2px;
+}
+
+/* Respektuj preferencję ograniczenia animacji */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

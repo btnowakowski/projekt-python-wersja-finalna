@@ -1,0 +1,1 @@
+"""Marker pakietu testowego."""

@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Raport – Wynagrodzenia w Polsce{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="report-data" data-api-url="{{ url_for('api.report_data') }}" hidden></div>
+<header class="mb-4">
+    <h2 class="mb-2">Wynagrodzenia w Polsce, 2015–2023</h2>
+    <p style="color: var(--text-muted);">
+        Analiza danych GUS o średnich wynagrodzeniach brutto w podziale na lata, branże i województwa.
+    </p>
+</header>
+
+<!-- Statystyki opisowe -->
+<section aria-labelledby="stats-heading" class="mb-5">
+    <h3 id="stats-heading" class="visually-hidden">Statystyki opisowe</h3>
+    <div class="row g-3">
+        <div class="col-md-2 col-6">
+            <div class="card stat-card">
+                <div class="stat-value">{{ data.statistics.mean | intpl }}</div>
+                <div class="stat-label">Średnia [zł]</div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card stat-card">
+                <div class="stat-value">{{ data.statistics.median | intpl }}</div>
+                <div class="stat-label">Mediana [zł]</div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card stat-card">
+                <div class="stat-value">{{ data.statistics.std | intpl }}</div>
+                <div class="stat-label">Odch. std. [zł]</div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card stat-card">
+                <div class="stat-value">{{ data.statistics.min | intpl }}</div>
+                <div class="stat-label">Minimum [zł]</div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card stat-card">
+                <div class="stat-value">{{ data.statistics.max | intpl }}</div>
+                <div class="stat-label">Maksimum [zł]</div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card stat-card">
+                <div class="stat-value">{{ data.statistics.count }}</div>
+                <div class="stat-label">Rekordów</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card mb-4">
+    <h3 class="card-header px-4 py-3 mb-0 h5">Trend wynagrodzeń w czasie</h3>
+    <div class="card-body p-3">
+        <div class="chart-wrapper"><canvas id="chartTrend" aria-label="Wykres trendu wynagrodzeń w czasie" role="img"></canvas></div>
+        <p class="mt-3 px-2" style="color: var(--text-muted); font-size: 0.9rem;">
+            Średnie wynagrodzenie brutto systematycznie rosło w całym badanym okresie.
+            Dynamika wzrostu nasiliła się po 2020 r., co pokrywa się z okresem podwyższonej inflacji.
+        </p>
+    </div>
+</section>
+
+<section class="card mb-4">
+    <h3 class="card-header px-4 py-3 mb-0 h5">Wynagrodzenia wg branży</h3>
+    <div class="card-body p-3">
+        <div class="chart-wrapper"><canvas id="chartSector" aria-label="Wynagrodzenia wg branży" role="img"></canvas></div>
+        <p class="mt-3 px-2" style="color: var(--text-muted); font-size: 0.9rem;">
+            Najwyższe wynagrodzenia występują w branży IT oraz finansowej.
+            Edukacja i ochrona zdrowia znajdują się na końcu zestawienia.
+        </p>
+    </div>
+</section>
+
+<section class="card mb-4">
+    <h3 class="card-header px-4 py-3 mb-0 h5">Wynagrodzenia wg województwa</h3>
+    <div class="card-body p-3">
+        <div class="chart-wrapper"><canvas id="chartVoiv" aria-label="Wynagrodzenia wg województwa" role="img"></canvas></div>
+        <p class="mt-3 px-2" style="color: var(--text-muted); font-size: 0.9rem;">
+            Województwo mazowieckie wyraźnie dominuje, głównie za sprawą Warszawy i koncentracji dużych firm.
+        </p>
+    </div>
+</section>
+
+<section class="card mb-4">
+    <h3 class="card-header px-4 py-3 mb-0 h5">Wzrost rok do roku</h3>
+    <div class="card-body p-3">
+        <div class="chart-wrapper"><canvas id="chartGrowth" aria-label="Dynamika wzrostu wynagrodzeń rok do roku" role="img"></canvas></div>
+        <p class="mt-3 px-2" style="color: var(--text-muted); font-size: 0.9rem;">
+            Procentowa zmiana wynagrodzeń w stosunku do roku poprzedniego.
+            Najwyższy wzrost odnotowano w okresie 2022/2023.
+        </p>
+    </div>
+</section>
+
+<section class="card mb-4">
+    <h3 class="card-header px-4 py-3 mb-0 h5">Wynagrodzenie brutto wg lat</h3>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 sortable">
+                <caption class="px-4 pb-3" style="caption-side: bottom; color: var(--text-muted);">
+                    Średnie roczne wynagrodzenie brutto. Kliknij nagłówek, aby posortować.
+                </caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="px-4" data-sort="number">Rok</th>
+                        <th scope="col" class="px-4" data-sort="number">Średnie wynagrodzenie [zł]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data.yearly_data %}
+                    <tr>
+                        <td class="px-4">{{ row.rok }}</td>
+                        <td class="px-4" data-value="{{ row.wynagrodzenie }}">{{ row.wynagrodzenie | pln }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="card mb-4">
+    <h3 class="card-header px-4 py-3 mb-0 h5">Wynagrodzenie brutto wg branż</h3>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 sortable">
+                <caption class="px-4 pb-3" style="caption-side: bottom; color: var(--text-muted);">
+                    Średnie wynagrodzenie brutto według sektora gospodarki.
+                </caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="px-4" data-sort="text">Sektor</th>
+                        <th scope="col" class="px-4" data-sort="number">Średnie wynagrodzenie [zł]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data.sector_data %}
+                    <tr>
+                        <td class="px-4">{{ row.sektor }}</td>
+                        <td class="px-4" data-value="{{ row.wynagrodzenie }}">{{ row.wynagrodzenie | pln }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="card mb-5">
+    <h3 class="card-header px-4 py-3 mb-0 h5">Wynagrodzenie brutto wg województw</h3>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 sortable">
+                <caption class="px-4 pb-3" style="caption-side: bottom; color: var(--text-muted);">
+                    Średnie wynagrodzenie brutto według województwa.
+                </caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="px-4" data-sort="text">Województwo</th>
+                        <th scope="col" class="px-4" data-sort="number">Średnie wynagrodzenie [zł]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data.voivodeship_data %}
+                    <tr>
+                        <td class="px-4">{{ row.wojewodztwo }}</td>
+                        <td class="px-4" data-value="{{ row.wynagrodzenie }}">{{ row.wynagrodzenie | pln }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/report.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Radar Płac{% endblock %}
+
+{% block content %}
+<div class="hero rounded-4 mb-5">
+    <div class="container">
+        <h1>Radar Płac</h1>
+        <p class="lead mt-3" style="color: var(--text-muted); max-width: 650px; margin: 0 auto;">
+            Analiza danych GUS o wynagrodzeniach brutto w Polsce za lata 2015–2023
+            w podziale na regiony i branże.
+        </p>
+        <div class="mt-4">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('main.report') }}" class="btn btn-primary btn-lg px-5">Przejdź do raportu</a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg px-4 me-2">Zaloguj się</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-outline-light btn-lg px-4">Utwórz konto</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center p-4">
+                <div class="feature-icon"><svg class="icon-svg" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 0h1v15h15v1H0zm10 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4.9l-3.613 4.417a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61L13.445 4H10.5a.5.5 0 0 1-.5-.5"/></svg></div>
+                <h5 class="mt-3">Trendy</h5>
+                <p style="color: var(--text-muted);">Zmiany wynagrodzeń brutto w latach 2015–2023.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center p-4">
+                <div class="feature-icon"><svg class="icon-svg" viewBox="0 0 16 16"><path d="M4 2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM4 5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zM7.5 5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zM4.5 8a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z"/><path d="M2 1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zm11 0H3v14h3v-2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V15h3z"/></svg></div>
+                <h5 class="mt-3">Branże</h5>
+                <p style="color: var(--text-muted);">Porównanie wynagrodzeń w IT, finansach, przemyśle i innych sektorach.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center p-4">
+                <div class="feature-icon"><svg class="icon-svg" viewBox="0 0 16 16"><path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10"/><path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg></div>
+                <h5 class="mt-3">Regiony</h5>
+                <p style="color: var(--text-muted);">Różnice w płacach między województwami.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-5">
+    <div class="card-body p-4">
+        <h4>O projekcie</h4>
+        <p style="color: var(--text-muted);">
+            Projekt zrealizowany w ramach zajęć z programowania. Opiera się na publicznie
+            dostępnych danych GUS dotyczących wynagrodzeń brutto w Polsce.
+            Analiza obejmuje podział na województwa, branże oraz dynamikę zmian w czasie.
+        </p>
+        <p style="color: var(--text-muted);">
+            Aplikacja zbudowana we Flasku. Do przeglądania raportu wymagane jest konto
+            użytkownika. Raport zawiera wykresy, tabele oraz komentarze do poszczególnych sekcji.
+        </p>
+    </div>
+</div>
+{% endblock %}
